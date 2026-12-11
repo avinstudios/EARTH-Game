@@ -1,0 +1,799 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <meta name="theme-color" content="#070b14">
+  <meta name="description" content="EARTH is an independent gaming experience by Surly Not Earth Updates. Download the game for Windows today!">
+
+  <title>EARTH — Official Website</title>
+
+  <style>
+    :root {
+      --bg: #070b14;
+      --surface: #0e1729;
+      --surface2: #131f35;
+      --border: #25344d;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --green: #22c55e;
+      --radius: 20px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 90px;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont,
+        "Segoe UI", Roboto, sans-serif;
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    a {
+      color: inherit;
+    }
+
+    button, a {
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    /* NAVIGATION */
+
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 16px 7%;
+      background: rgba(7, 11, 20, 0.85);
+      backdrop-filter: blur(18px);
+      border-bottom: 1px solid rgba(148, 163, 184, 0.12);
+    }
+
+    .logo {
+      font-size: 1.35rem;
+      font-weight: 950;
+      letter-spacing: 5px;
+      text-decoration: none;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 28px;
+      align-items: center;
+    }
+
+    .nav-links a {
+      color: var(--muted);
+      font-size: .9rem;
+      font-weight: 600;
+      text-decoration: none;
+      transition: color .2s;
+    }
+
+    .nav-links a:hover {
+      color: white;
+    }
+
+    .nav-download {
+      background: var(--green);
+      color: #052e16 !important;
+      padding: 9px 17px;
+      border-radius: 9px;
+    }
+
+    /* HERO */
+
+    .hero {
+      position: relative;
+      min-height: 690px;
+      padding: 125px 20px 110px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      overflow: hidden;
+      background:
+        radial-gradient(ellipse at 50% 35%,
+          rgba(14, 116, 184, .25), transparent 55%),
+        radial-gradient(ellipse at 50% 100%,
+          rgba(30, 64, 120, .2), transparent 60%);
+    }
+
+    .hero::before {
+      content: "";
+      position: absolute;
+      width: 600px;
+      height: 600px;
+      border: 1px solid rgba(56, 189, 248, .12);
+      border-radius: 50%;
+      box-shadow:
+        0 0 100px rgba(56, 189, 248, .08),
+        inset 0 0 100px rgba(56, 189, 248, .05);
+      animation: pulse 6s ease-in-out infinite;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 1;
+      max-width: 850px;
+    }
+
+    @keyframes pulse {
+      0%, 100% {
+        transform: scale(.95);
+        opacity: .5;
+      }
+      50% {
+        transform: scale(1.05);
+        opacity: 1;
+      }
+    }
+
+    .release-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 17px;
+      border-radius: 999px;
+      color: #86efac;
+      background: rgba(34, 197, 94, .12);
+      border: 1px solid rgba(34, 197, 94, .35);
+      font-weight: 800;
+      font-size: .85rem;
+      margin-bottom: 25px;
+    }
+
+    .release-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--green);
+      box-shadow: 0 0 12px var(--green);
+    }
+
+    h1 {
+      font-size: clamp(4rem, 12vw, 8rem);
+      font-weight: 1000;
+      letter-spacing: .13em;
+      line-height: 1.1;
+      background: linear-gradient(
+        135deg, #ffffff 25%, #38bdf8 70%, #2563eb
+      );
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .hero-subtitle {
+      color: #cbd5e1;
+      font-size: clamp(1rem, 2vw, 1.3rem);
+      max-width: 590px;
+      margin: 22px auto 35px;
+    }
+
+    .hero-actions {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 13px;
+    }
+
+    .button {
+      display: inline-flex;
+      justify-content: center;
+      align-items: center;
+      padding: 14px 27px;
+      border-radius: 12px;
+      text-decoration: none;
+      font-weight: 850;
+      transition: .2s;
+    }
+
+    .button:hover {
+      transform: translateY(-3px);
+    }
+
+    .button-primary {
+      background: var(--green);
+      color: #052e16;
+      box-shadow: 0 0 28px rgba(34, 197, 94, .2);
+    }
+
+    .button-secondary {
+      background: rgba(255,255,255,.06);
+      border: 1px solid var(--border);
+      color: white;
+    }
+
+    /* GENERAL SECTIONS */
+
+    .section {
+      max-width: 1100px;
+      width: 90%;
+      margin: 0 auto;
+      padding: 85px 0;
+    }
+
+    .section-heading {
+      text-align: center;
+      margin-bottom: 40px;
+    }
+
+    .section-heading h2 {
+      font-size: clamp(1.8rem, 4vw, 2.6rem);
+      font-weight: 900;
+      margin-bottom: 10px;
+    }
+
+    .section-heading p {
+      color: var(--muted);
+    }
+
+    /* DOWNLOAD */
+
+    .download-card {
+      background: linear-gradient(145deg, #13243a, #0c1525);
+      border: 1px solid #29425e;
+      border-radius: var(--radius);
+      padding: 45px 30px;
+      text-align: center;
+      box-shadow: 0 25px 70px rgba(0,0,0,.3);
+    }
+
+    .download-icon {
+      font-size: 3rem;
+      margin-bottom: 15px;
+    }
+
+    .download-card h3 {
+      font-size: 1.8rem;
+      margin-bottom: 8px;
+    }
+
+    .download-card > p {
+      color: var(--muted);
+      margin-bottom: 25px;
+    }
+
+    .download-button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      background: var(--green);
+      color: #052e16;
+      padding: 17px 32px;
+      border-radius: 12px;
+      text-decoration: none;
+      font-size: 1.1rem;
+      font-weight: 900;
+      transition: .2s;
+      box-shadow: 0 0 30px rgba(34,197,94,.2);
+    }
+
+    .download-button:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 0 40px rgba(34,197,94,.4);
+    }
+
+    .download-meta {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 25px;
+    }
+
+    .meta-item {
+      padding: 7px 13px;
+      border-radius: 8px;
+      background: rgba(255,255,255,.05);
+      color: #cbd5e1;
+      font-size: .85rem;
+    }
+
+    .security-note {
+      max-width: 650px;
+      margin: 25px auto 0;
+      padding: 14px;
+      border-radius: 10px;
+      background: rgba(250,204,21,.07);
+      border: 1px solid rgba(250,204,21,.2);
+      color: #fde68a;
+      font-size: .85rem;
+    }
+
+    /* FEATURES */
+
+    .features {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+
+    .feature {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 15px;
+      padding: 25px;
+      transition: .2s;
+    }
+
+    .feature:hover {
+      transform: translateY(-5px);
+      border-color: var(--accent);
+    }
+
+    .feature-icon {
+      font-size: 2rem;
+      margin-bottom: 12px;
+    }
+
+    .feature h3 {
+      margin-bottom: 8px;
+    }
+
+    .feature p {
+      color: var(--muted);
+      font-size: .9rem;
+    }
+
+    /* ROADMAP */
+
+    .roadmap {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+    }
+
+    .platform {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 13px;
+      padding: 18px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .platform-name {
+      font-weight: 700;
+    }
+
+    .status {
+      font-size: .73rem;
+      font-weight: 800;
+      padding: 5px 9px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .available {
+      color: #86efac;
+      background: rgba(34,197,94,.12);
+    }
+
+    .planned {
+      color: #cbd5e1;
+      background: rgba(148,163,184,.12);
+    }
+
+    .coming {
+      color: #7dd3fc;
+      background: rgba(56,189,248,.12);
+    }
+
+    /* ABOUT */
+
+    .about-card {
+      background: linear-gradient(130deg, #111d31, #0b1322);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 40px;
+      text-align: center;
+    }
+
+    .about-card p {
+      max-width: 700px;
+      margin: 15px auto 0;
+      color: var(--muted);
+    }
+
+    .mystery {
+      display: inline-block;
+      margin-top: 20px;
+      padding: 12px 18px;
+      border-radius: 10px;
+      background: rgba(56,189,248,.08);
+      border: 1px solid rgba(56,189,248,.2);
+      color: #7dd3fc;
+      font-weight: 800;
+    }
+
+    /* DEVELOPER */
+
+    .developer-card {
+      text-align: center;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 35px;
+    }
+
+    .developer-card h3 {
+      font-size: 1.5rem;
+      margin-bottom: 8px;
+    }
+
+    .developer-card p {
+      color: var(--muted);
+      margin-bottom: 20px;
+    }
+
+    .social-link {
+      color: var(--accent);
+      text-decoration: none;
+      font-weight: 800;
+    }
+
+    .social-link:hover {
+      text-decoration: underline;
+    }
+
+    /* FOOTER */
+
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 35px 20px;
+      text-align: center;
+      color: var(--muted);
+      font-size: .85rem;
+    }
+
+    footer strong {
+      color: white;
+    }
+
+    footer a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    /* MOBILE */
+
+    @media (max-width: 700px) {
+      .navbar {
+        padding: 15px 5%;
+      }
+
+      .nav-links {
+        gap: 12px;
+      }
+
+      .nav-links a {
+        font-size: .78rem;
+      }
+
+      .nav-links a:not(.nav-download) {
+        display: none;
+      }
+
+      .hero {
+        min-height: 570px;
+        padding: 90px 20px;
+      }
+
+      .hero::before {
+        width: 350px;
+        height: 350px;
+      }
+
+      .features {
+        grid-template-columns: 1fr;
+      }
+
+      .roadmap {
+        grid-template-columns: 1fr;
+      }
+
+      .download-card {
+        padding: 35px 18px;
+      }
+
+      .about-card {
+        padding: 28px 20px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        scroll-behavior: auto !important;
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: .01ms !important;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- NAVIGATION -->
+
+  <nav class="navbar">
+    <a href="#" class="logo">EARTH</a>
+
+    <div class="nav-links">
+      <a href="#download">Download</a>
+      <a href="#about">About</a>
+      <a href="#platforms">Platforms</a>
+      <a href="#download" class="nav-download">PLAY NOW</a>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+
+  <header class="hero">
+    <div class="hero-content">
+
+      <div class="release-badge">
+        <span class="release-dot"></span>
+        OFFICIALLY RELEASED · DECEMBER 10, 2026
+      </div>
+
+      <h1>EARTH</h1>
+
+      <p class="hero-subtitle">
+        A new gaming experience has arrived.
+        Welcome to EARTH, an independent game by
+        Surly Not Earth Updates.
+      </p>
+
+      <div class="hero-actions">
+        <a href="#download" class="button button-primary">
+          ⬇ DOWNLOAD NOW
+        </a>
+
+        <a href="#about" class="button button-secondary">
+          DISCOVER EARTH
+        </a>
+      </div>
+
+    </div>
+  </header>
+
+  <!-- DOWNLOAD SECTION -->
+
+  <section class="section" id="download">
+
+    <div class="section-heading">
+      <h2>Get EARTH</h2>
+      <p>The game is officially available. Start playing today.</p>
+    </div>
+
+    <div class="download-card">
+
+      <div class="download-icon">🌍</div>
+
+      <h3>EARTH for Windows</h3>
+
+      <p>
+        Download the official Windows release.
+        Your next experience awaits.
+      </p>
+
+      <a
+        class="download-button"
+        href="https://github.com/avinstudios/EARTH_Game/releases"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        🌍 VIEW DOWNLOAD PAGE ↗
+      </a>
+
+      <div class="download-meta">
+        <span class="meta-item">Version 1.0.0</span>
+        <span class="meta-item">Windows x86_64 / ARM64</span>
+        <span class="meta-item">Godot 4.7.2</span>
+        <span class="meta-item">December 10, 2026</span>
+      </div>
+
+      <div class="security-note">
+        <strong>Windows SmartScreen notice:</strong>
+        EARTH is an independently developed game. Because the app is new
+        and may not have an established publisher reputation or code-signing
+        certificate, Windows SmartScreen may show a warning when you open it.
+        A SmartScreen warning does not by itself mean the game is a virus.
+        <br><br>
+        To review the warning, select <strong>More info</strong> to see the
+        publisher information Windows has available. Only continue if you
+        downloaded the installer from this official EARTH release page and
+        are confident the file is the one you intended to install.
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- FEATURES -->
+
+  <section class="section">
+
+    <div class="section-heading">
+      <h2>Welcome to EARTH</h2>
+      <p>There's more to discover.</p>
+    </div>
+
+    <div class="features">
+
+      <div class="feature">
+        <div class="feature-icon">🌎</div>
+        <h3>A New Experience</h3>
+        <p>
+          Explore the strange and interesting world
+          of EARTH.
+        </p>
+      </div>
+
+      <div class="feature">
+        <div class="feature-icon">🎮</div>
+        <h3>Built with Godot</h3>
+        <p>
+          Developed using the Godot 4.7.2 game engine.
+        </p>
+      </div>
+
+      <div class="feature">
+        <div class="feature-icon">🚀</div>
+        <h3>Growing Project</h3>
+        <p>
+          EARTH is an evolving project with
+          more possibilities ahead.
+        </p>
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- PLATFORM ROADMAP -->
+
+  <section class="section" id="platforms">
+
+    <div class="section-heading">
+      <h2>Platform Roadmap</h2>
+      <p>Where can you play EARTH?</p>
+    </div>
+
+    <div class="roadmap">
+
+      <div class="platform">
+        <span class="platform-name">🪟 Windows</span>
+        <span class="status available">AVAILABLE</span>
+      </div>
+
+      <div class="platform">
+        <span class="platform-name">🎮 Roblox</span>
+        <span class="status coming">2027</span>
+      </div>
+
+      <div class="platform">
+        <span class="platform-name">🍎 macOS</span>
+        <span class="status planned">PLANNED</span>
+      </div>
+
+      <div class="platform">
+        <span class="platform-name">🐧 Linux</span>
+        <span class="status planned">PLANNED</span>
+      </div>
+
+      <div class="platform">
+        <span class="platform-name">📱 iPhone / iPad</span>
+        <span class="status planned">PLANNED</span>
+      </div>
+
+      <div class="platform">
+        <span class="platform-name">🤖 Android</span>
+        <span class="status planned">PLANNED</span>
+      </div>
+
+      <div class="platform">
+        <span class="platform-name">🎮 Xbox</span>
+        <span class="status planned">PLANNED</span>
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- ABOUT -->
+
+  <section class="section" id="about">
+
+    <div class="about-card">
+
+      <h2>What exactly is EARTH?</h2>
+
+      <p>
+        EARTH is an independent game developed by
+        Surly Not Earth Updates. Its identity is still
+        developing, and there's plenty more to come.
+      </p>
+
+      <div class="mystery">
+        GENRE: WE DON'T KNOW EITHER 😭✌️
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- DEVELOPER -->
+
+  <section class="section">
+
+    <div class="section-heading">
+      <h2>Behind the Game</h2>
+      <p>Meet the development community.</p>
+    </div>
+
+    <div class="developer-card">
+
+      <h3>Surly Not Earth Updates</h3>
+
+      <p>
+        Follow the development of EARTH, announcements,
+        updates and future releases.
+      </p>
+
+      <a
+        class="social-link"
+        href="https://www.tiktok.com/@de.earth.updates"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        FOLLOW @de.earth.updates ↗
+      </a>
+
+    </div>
+
+  </section>
+
+  <!-- FOOTER -->
+
+  <footer>
+
+    <p><strong>EARTH</strong> © 2026 Surly Not Earth Updates.</p>
+
+    <p>
+      An independent game project.
+      All rights reserved.
+    </p>
+
+    <p style="margin-top: 12px;">
+      Official website · December 10, 2026
+    </p>
+
+  </footer>
+
+</body>
+</html>
+```
